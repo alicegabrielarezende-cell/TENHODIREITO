@@ -1,0 +1,79 @@
+<!--
+  ARQUIVO: index.html
+  O QUE É: a página inteira. Seções:
+    1. Cabeçalho com a logo e os links (as abas do topo).
+    2. Apresentação com os cartões de benefício (começam o chat).
+    3. Como funciona (os três passos da solução).
+    4. Assistente: o termo aparece no chat e só depois do aceite a conversa começa.
+       Depois do aceite, a página mostra só o chat, com as abas do topo.
+    5. Onde buscar ajuda.
+  COMO ABRIR: rode "python assistente.py" e acesse http://127.0.0.1:5000
+  (não dê dois cliques neste arquivo: sem o servidor o chat não funciona).
+  Cores: style.css e a configuração do Tailwind abaixo. Conversa: app.js. Endereços: unidades.js.
+-->
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tenho Direito? | Orientação de Benefícios Sociais e Previdenciários</title>
+
+  <!-- Fontes do site (títulos e texto de leitura). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (layout e cores). As cores da marca ficam aqui. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#184E3A',
+              greenDark: '#103829',
+              greenLight: '#E9F2EE',
+              gold: '#E4B04A',
+              goldLight: '#FDF6E7',
+              navy: '#1E3446',
+              navyLight: '#475E72'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Visual próprio do chat e dos cartões. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="barra"><a href="#inicio" class="marca"><img src="logo-branca.png" alt="Tenho Direito?"><small>ORIENTAÇÃO SOCIAL E PREVIDENCIÁRIA</small></a><nav aria-label="Navegação principal"><a href="#inicio">Início e simulador</a><a href="#beneficios">Catálogo de benefícios</a><a href="#onde-buscar-ajuda">Onde buscar ajuda</a></nav><div class="acess"><button id="btn-fonte" type="button" aria-pressed="false">A+</button><button id="contraste" type="button" aria-pressed="false">Contraste</button></div></header>
+<main>
+<section id="inicio" class="painel inicio"><article class="intro"><span class="sobretitulo">● TECNOLOGIA PARA INCLUSÃO SOCIAL</span><h1>Seus direitos.<br>Mais perto de você.</h1><p class="lead">Descubra possíveis benefícios sociais e previdenciários com orientação gratuita e linguagem simples.</p><div class="passos"><article><b>01</b><h3>Identificação</h3><p>Escolha o benefício que deseja conhecer.</p></article><article><b>02</b><h3>Triagem</h3><p>Responda às perguntas do assistente.</p></article><article><b>03</b><h3>Encaminhamento</h3><p>Encontre orientação e serviços em Belo Horizonte.</p></article></div><div class="faixa"><span>✓ Gratuito &nbsp; ✓ Sem cadastro</span><button id="btn-iniciar" class="botao">Ir ao assistente →</button></div><p class="nota">A triagem não garante a concessão de benefícios nem substitui atendimento profissional.</p></article><div id="assistente">      <div class="chat">
+        <div class="chat__cabecalho">
+          <div class="chat__avatar" aria-hidden="true"><img src="logo.png" alt=""></div>
+          <div class="flex-1">
+            <p class="font-display font-bold">Assistente Tenho Direito?</p>
+            <p class="text-xs opacity-90">Orientação social • Triagem preliminar</p>
+          </div>
+          <button id="btn-recomecar" class="chat__recomecar">↺ Recomeçar</button>
+        </div>
+
+        <div id="mensagens" class="mensagens" aria-live="polite"></div>
+        <div id="acoes" class="acoes-chat"></div>
+
+        <form id="form-chat" class="form-chat">
+          <input id="campo-chat" class="campo" type="text" autocomplete="off" placeholder="Digite sua resposta..." disabled>
+          <button id="btn-enviar" class="botao" type="submit" disabled>Enviar</button>
+        </form>
+      </div>
+</div></section>
+<section id="beneficios" class="painel pagina" hidden><span class="sobretitulo">GUIA DE DIREITOS</span><h2>Benefícios sociais e previdenciários</h2><p>Conheça os benefícios disponíveis na triagem.</p><div class="catalogo"><article><span class="sobretitulo">TRIAGEM DISPONÍVEL</span><h3>BPC / LOAS</h3><p>Benefício assistencial para pessoas com 65 anos ou mais ou com deficiência, conforme os critérios de renda e demais requisitos. Não exige contribuição ao INSS.</p><button class="botao" data-tema="bpc">Simular no assistente →</button></article><article><span class="sobretitulo">TRIAGEM DISPONÍVEL</span><h3>Bolsa Família e CadÚnico</h3><p>Programa de transferência de renda para famílias em situação de vulnerabilidade. A triagem orienta sobre renda familiar e inscrição no Cadastro Único.</p><button class="botao" data-tema="bolsa">Simular no assistente →</button></article><article><span class="sobretitulo">TRIAGEM DISPONÍVEL</span><h3>Aposentadoria por idade</h3><p>Orientação para trabalhadores urbanos e rurais sobre idade, tempo de contribuição e requisitos para solicitar a aposentadoria.</p><button class="botao" data-tema="aposentadoria">Simular no assistente →</button></article></div></section><section id="onde-buscar-ajuda" class="painel pagina" hidden><span class="sobretitulo">REDE DE ATENDIMENTO</span><h2>Onde buscar ajuda</h2><div class="ajuda"><div class="catalogo rede"><article><h3>CRAS</h3><p>Orientação social e Cadastro Único. Consulte a unidade de referência do seu endereço.</p></article><article><h3>Defensoria Pública</h3><p>Orientação jurídica gratuita conforme os critérios de atendimento.</p></article><article><h3>Meu INSS</h3><p>Solicitação e acompanhamento de benefícios.</p><a href="https://meu.inss.gov.br/">Acessar Meu INSS</a></article><article><h3>Encontre atendimento</h3><p>Ao final da triagem, consulte as unidades em Belo Horizonte.</p><a href="#inicio">Voltar ao assistente</a></article></div><article class="check"><h3>Checklist de documentos</h3><p>Lista inicial. Os documentos necessários variam conforme o benefício.</p><div id="lista-docs"><label><input type="checkbox"> Documento oficial com foto</label><label><input type="checkbox"> CPF</label><label><input type="checkbox"> Comprovante de residência</label><label><input type="checkbox"> Laudos médicos, se aplicável</label><label><input type="checkbox"> Carteira de trabalho ou comprovantes de contribuição, se aplicável</label></div><p id="contagem" aria-live="polite">0/5 marcados</p><button id="copiar" class="botao">Copiar checklist</button><p id="status-copia" aria-live="polite"></p></article></div></section></main><footer>Tenho Direito? • Ferramenta de orientação independente. Não concede benefícios.</footer><script src="unidades.js"></script><script src="app.js" defer></script><script>
+function aba(){const id=['inicio','beneficios','onde-buscar-ajuda'].includes(location.hash.slice(1))?location.hash.slice(1):'inicio';document.querySelectorAll('main > section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}window.addEventListener('hashchange',aba);aba();document.querySelectorAll('[data-tema]').forEach(b=>b.addEventListener('click',()=>{location.hash='inicio';aba();}));document.getElementById('btn-iniciar').onclick=()=>document.getElementById('btn-recomecar').focus({preventScroll:true});for(const [id,cl] of [['btn-fonte','texto-grande'],['contraste','alto-contraste']])document.getElementById(id).onclick=function(){this.setAttribute('aria-pressed',document.documentElement.classList.toggle(cl));};const docs=[...document.querySelectorAll('#lista-docs input')];docs.forEach(d=>d.onchange=()=>document.getElementById('contagem').textContent=docs.filter(x=>x.checked).length+'/5 marcados');document.getElementById('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(docs.map(d=>(d.checked?'[x] ':'[ ] ')+d.parentElement.textContent.trim()).join('\n'));document.getElementById('status-copia').textContent='Lista copiada.';}catch{document.getElementById('status-copia').textContent='Não foi possível copiar. Selecione o texto manualmente.';}};
+</script></body></html>

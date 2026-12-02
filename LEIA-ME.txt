@@ -1,0 +1,11 @@
+1. Abra esta pasta no VS Code.
+2. No terminal PowerShell: python -m pip install -r requirements.txt
+3. $env:GEMINI_API_KEY="SUA_CHAVE"
+4. $env:CONTATO_NOMINATIM="SEU_EMAIL"
+5. python assistente.py
+6. Abra http://127.0.0.1:5000
+Para compartilhar temporariamente, instale cloudflared e, em outro terminal, rode:
+cloudflared tunnel --url http://127.0.0.1:5000
+Compartilhe o link HTTPS exibido. Mantenha os dois terminais abertos.
+Use apenas dados fictícios em testes públicos. Não publique a chave da API.
+A triagem é preliminar. Revise regras legais, privacidade e coordenadas antes de uso real.
